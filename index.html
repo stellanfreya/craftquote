@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14231f">
+    <meta name="description" content="Create polished client estimates in minutes. Your quote stays on your device.">
+    <title>CraftQuote — estimates made simple</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="CraftQuote home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>craftquote</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="sample-button" class="button button-quiet" type="button">Load sample</button>
+        <button id="print-button" class="button button-primary" type="button">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR NEXT YES STARTS HERE</p>
+          <h1 id="page-title">A good quote makes<br class="desktop-break"> good work happen.</h1>
+          <p class="intro-copy">Build a clear, client-ready estimate without the spreadsheet shuffle.</p>
+          <button id="begin-button" class="button button-start" type="button">Start your estimate <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="intro-aside">
+          <span class="sparkle" aria-hidden="true">✳</span>
+          <p>Make it yours. Get the numbers right. Send a little more confidence.</p>
+        </div>
+      </section>
+
+      <nav class="mobile-tabs" aria-label="Quote workspace">
+        <button class="mobile-tab is-active" type="button" data-view="edit" aria-pressed="true">Edit quote</button>
+        <button class="mobile-tab" type="button" data-view="preview" aria-pressed="false">Live preview</button>
+      </nav>
+
+      <div class="workspace" id="workspace">
+        <section class="editor-panel" aria-labelledby="editor-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">THE DETAILS</p>
+              <h2 id="editor-heading">Your estimate</h2>
+            </div>
+            <div class="panel-heading-actions">
+              <p id="save-status" class="save-status" role="status" aria-live="polite">Ready to draft</p>
+              <button id="new-button" class="text-button" type="button">Start fresh</button>
+            </div>
+          </div>
+
+          <form id="quote-form">
+            <div class="form-section">
+              <h3>Your business</h3>
+              <div class="field">
+                <label for="business-name">Business or studio name</label>
+                <input id="business-name" name="businessName" type="text" maxlength="80" placeholder="e.g. Moss & Make">
+              </div>
+              <div class="field">
+                <label for="tagline">Short tagline <span class="optional">optional</span></label>
+                <input id="tagline" name="tagline" type="text" maxlength="100" placeholder="Thoughtful spaces, made by hand">
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Project & client</h3>
+              <div class="field">
+                <label for="project-name">Project name</label>
+                <input id="project-name" name="projectName" type="text" maxlength="100" placeholder="A name for this project">
+              </div>
+              <div class="field">
+                <label for="client-name">Prepared for</label>
+                <input id="client-name" name="clientName" type="text" maxlength="100" placeholder="Client name or business">
+              </div>
+              <div class="field">
+                <label for="project-notes">Project overview <span class="optional">optional</span></label>
+                <textarea id="project-notes" name="projectNotes" rows="3" maxlength="500" placeholder="A few lines about the work and what it includes."></textarea>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Quote settings</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="quote-number">Quote number</label>
+                  <input id="quote-number" name="quoteNumber" type="text" maxlength="30">
+                </div>
+                <div class="field">
+                  <label for="currency">Currency</label>
+                  <select id="currency" name="currency">
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="CAD">CAD — Canadian Dollar</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="AUD">AUD — Australian Dollar</option>
+                    <option value="NZD">NZD — New Zealand Dollar</option>
+                    <option value="INR">INR — Indian Rupee</option>
+                    <option value="JPY">JPY — Japanese Yen</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="issue-date">Quote date</label>
+                  <input id="issue-date" name="issueDate" type="date">
+                </div>
+                <div class="field">
+                  <label for="valid-until">Valid until</label>
+                  <input id="valid-until" name="validUntil" type="date">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section line-items-section">
+              <div class="section-title-row">
+                <h3>Line items</h3>
+                <span class="helper-text">Be clear about the value.</span>
+              </div>
+              <div id="line-items" class="line-items" aria-live="polite"></div>
+              <button id="add-item" class="button button-outline" type="button">
+                <span aria-hidden="true">+</span> Add a line item
+              </button>
+            </div>
+
+            <div class="form-section">
+              <h3>Adjustments</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="discount">Discount <span class="optional">%</span></label>
+                  <input id="discount" name="discount" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+                </div>
+                <div class="field">
+                  <label for="tax">Tax <span class="optional">%</span></label>
+                  <input id="tax" name="tax" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+                </div>
+              </div>
+              <div class="field">
+                <label for="deposit">Deposit to get started <span class="optional">%</span></label>
+                <input id="deposit" name="deposit" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+                <p class="field-hint">Optional. Shown as a suggested upfront amount; CraftQuote does not collect payments.</p>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Payment terms</h3>
+              <div class="field">
+                <label for="payment-terms">How and when should the client pay? <span class="optional">optional</span></label>
+                <textarea id="payment-terms" name="paymentTerms" rows="3" maxlength="400" placeholder="e.g. 50% to begin, remaining balance on completion."></textarea>
+              </div>
+            </div>
+          </form>
+
+          <div class="privacy-note">
+            <span class="lock-icon" aria-hidden="true">◈</span>
+            <p><strong>Private by design.</strong> Your quote is saved only in this browser on this device. Nothing is sent to CraftQuote or stored on a server.</p>
+          </div>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="preview-heading">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">THE CLIENT VIEW</p>
+              <h2 id="preview-heading">Live preview</h2>
+            </div>
+            <span class="live-pill"><span aria-hidden="true"></span> LIVE</span>
+          </div>
+
+          <article id="quote-preview" class="quote-paper" aria-label="Client-ready estimate preview">
+            <header class="document-header">
+              <div>
+                <div id="preview-business" class="document-brand">Your Studio</div>
+                <p id="preview-tagline" class="document-tagline"></p>
+              </div>
+              <div class="document-type">
+                <span>ESTIMATE</span>
+                <strong id="preview-number">CQ-1001</strong>
+              </div>
+            </header>
+
+            <div class="document-rule"></div>
+
+            <section class="document-project">
+              <div>
+                <p class="document-label">PREPARED FOR</p>
+                <h3 id="preview-client">Your client</h3>
+              </div>
+              <div class="project-meta">
+                <p class="document-label">PROJECT</p>
+                <h3 id="preview-project">New project</h3>
+              </div>
+            </section>
+
+            <p id="preview-notes" class="document-notes"></p>
+
+            <div class="date-strip">
+              <div><span>Quote date</span><strong id="preview-date">—</strong></div>
+              <div><span>Valid until</span><strong id="preview-valid">—</strong></div>
+            </div>
+
+            <div class="preview-table-wrap">
+              <table class="preview-table">
+                <thead>
+                  <tr>
+                    <th scope="col">DESCRIPTION</th>
+                    <th scope="col" class="number-cell">QTY</th>
+                    <th scope="col" class="number-cell">RATE</th>
+                    <th scope="col" class="number-cell">AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody id="preview-items"></tbody>
+              </table>
+            </div>
+
+            <div class="totals">
+              <div class="total-row"><span>Subtotal</span><strong id="preview-subtotal"></strong></div>
+              <div id="discount-row" class="total-row"><span id="preview-discount-label">Discount</span><strong id="preview-discount"></strong></div>
+              <div id="tax-row" class="total-row"><span id="preview-tax-label">Tax</span><strong id="preview-tax"></strong></div>
+              <div class="total-row grand-total"><span>Total</span><strong id="preview-total"></strong></div>
+              <div id="deposit-row" class="total-row deposit-row"><span id="preview-deposit-label">Deposit to get started</span><strong id="preview-deposit"></strong></div>
+              <div id="balance-row" class="total-row balance-row"><span>Remaining balance</span><strong id="preview-balance"></strong></div>
+            </div>
+
+            <section id="terms-section" class="document-terms">
+              <p class="document-label">PAYMENT TERMS</p>
+              <p id="preview-terms"></p>
+            </section>
+
+            <footer class="document-footer">
+              <p>Thank you for considering this project.</p>
+              <span>Prepared with care.</span>
+            </footer>
+          </article>
+          <p class="preview-hint">A clear quote helps everyone start on the same page.</p>
+        </section>
+      </div>
+    </main>
+
+    <script src="quote-math.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
